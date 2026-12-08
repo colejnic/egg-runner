@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Egg Runner's app icon (rendered to PNGs by `npm run icons`). Full bleed: iOS and Android round the corners. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fc3f7"/>
+      <stop offset="1" stop-color="#b3e5fc"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cb342"/>
+      <stop offset="1" stop-color="#558b2f"/>
+    </linearGradient>
+    <radialGradient id="shell" cx="0.38" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="0.45" stop-color="#ffb300"/>
+      <stop offset="1" stop-color="#e65100"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <!-- A path running off toward the horizon, between grass. -->
+  <path d="M0 360 Q256 318 512 360 V512 H0 Z" fill="url(#grass)"/>
+  <path d="M206 512 L238 340 Q256 337 274 340 L306 512 Z" fill="#d7c4a0"/>
+  <!-- Motion streaks: the egg is on the run. -->
+  <g stroke="#ffffff" stroke-linecap="round" opacity="0.9">
+    <line x1="58" y1="200" x2="150" y2="200" stroke-width="16"/>
+    <line x1="34" y1="252" x2="140" y2="252" stroke-width="16"/>
+    <line x1="70" y1="304" x2="150" y2="304" stroke-width="16"/>
+  </g>
+  <!-- Shadow, egg, speckles, shine. -->
+  <ellipse cx="272" cy="430" rx="92" ry="18" fill="#33691e" opacity="0.45"/>
+  <g transform="rotate(12 272 262)">
+    <path d="M272 92 C352 92 384 214 384 290 C384 370 334 420 272 420 C210 420 160 370 160 290 C160 214 192 92 272 92 Z"
+      fill="url(#shell)" stroke="#bf360c" stroke-width="8"/>
+    <g fill="#bf360c" opacity="0.55">
+      <circle cx="232" cy="196" r="11"/>
+      <circle cx="318" cy="232" r="14"/>
+      <circle cx="262" cy="300" r="9"/>
+      <circle cx="338" cy="330" r="10"/>
+      <circle cx="210" cy="342" r="13"/>
+      <circle cx="290" cy="380" r="8"/>
+      <circle cx="300" cy="160" r="7"/>
+    </g>
+    <ellipse cx="228" cy="170" rx="22" ry="40" fill="#ffffff" opacity="0.55" transform="rotate(-20 228 170)"/>
+  </g>
+</svg>

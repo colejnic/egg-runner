@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Egg Runner</title>
+    <!-- Installable web app (src/pwa.ts, public/manifest.webmanifest, public/sw.js). -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1b1f2a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
+    <script type="module" crossorigin src="./assets/index-Nx08OZxT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-JErLWHzc.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="stick-zone"><div class="base"><div class="knob"></div></div></div>
+    <div id="hud">
+      <div id="distance">0 m</div>
+      <div id="status">Safe Zone</div>
+      <div id="debuff"></div>
+      <div id="carried"></div>
+    </div>
+    <div id="stats">
+      <div id="coins">🪙 0</div>
+      <div id="income"></div>
+      <div id="speed">👟 8.0</div>
+      <div id="rebirths"></div>
+      <div id="eggs"></div>
+      <div id="brains"></div>
+    </div>
+    <div id="corner-buttons">
+      <button id="open-settings" tabindex="-1" title="Settings" aria-label="Settings">⚙️</button>
+      <button id="open-help" tabindex="-1" title="How to play (?)" aria-label="How to play">❓</button>
+    </div>
+    <div id="settings" class="corner-menu">
+      <div class="head">
+        <h2>⚙️ Settings</h2>
+        <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+      </div>
+      <div class="row">
+        <div class="label">Volume</div>
+        <div id="sound">
+          <button id="mute" tabindex="-1" title="Mute (M)">🔊</button>
+          <input id="volume" type="range" min="0" max="100" tabindex="-1" aria-label="Volume" />
+          <span class="pct"></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">🌓 Shadows</div>
+        <div class="choices" id="shadows"></div>
+      </div>
+      <div class="row">
+        <div class="label">🔭 View distance</div>
+        <div class="choices" id="view"></div>
+      </div>
+      <div class="row">
+        <div class="label">🕹️ Touch joystick</div>
+        <div class="choices" id="touch"></div>
+      </div>
+      <div class="row">
+        <button class="open-tuning" tabindex="-1">🎛️ Game settings <span class="changed"></span> ›</button>
+      </div>
+      <div class="danger">
+        <button class="reset" tabindex="-1"></button>
+        <div class="note">Erases all progress: creatures, coins, upgrades, everything.</div>
+      </div>
+      <div id="game-settings">
+        <div class="head">
+          <button class="back" tabindex="-1" title="Back">‹</button>
+          <h2>🎛️ Game settings</h2>
+          <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+        </div>
+        <div class="note">For testing how the game feels. Saved on this computer only.</div>
+        <div class="knobs"></div>
+        <button class="reset-tuning" tabindex="-1">↺ Reset all to normal</button>
+      </div>
+    </div>
+    <div id="help" class="corner-menu">
+      <div class="head">
+        <h2>❓ How to play</h2>
+        <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+      </div>
+      <ol class="steps">
+        <li>🥚 Run down the path and grab an egg. Eggs farther away are rarer!</li>
+        <li>🏃 Its guardian chases you. Bring the egg home past the gate to bank it for coins.</li>
+        <li>🐣 Eggs hatch in the incubators into creatures that earn coins all the time. See them all in the Creature Book in the Collection Hall, and pick who lives in the stable.</li>
+        <li>👟 Get faster: buy shoes and Treadmill Power in the training room and run on the treadmill. Eagle Eye by the gate lets you see more of the way home.</li>
+        <li>🌈 Rebirth at the rainbow portal to earn coins faster. Your creatures stay!</li>
+      </ol>
+      <p class="tip">🪵 Go around crates and logs. Patches on the path can slow you down, flip your left and right, or make you slip.</p>
+      <p class="tip">🛒 Open the Item Shop in the stable for shovels and shields.</p>
+      <p class="tip">🧠 Solve Brain Bonus puzzles (the chest, ⚡ and 🎡 buttons) for extra rewards.</p>
+      <h3>Controls</h3>
+      <dl class="keys">
+        <dt>WASD / ↑↓←→</dt><dd>Move</dd>
+        <dt>🕹️ Touch</dt><dd>Drag the stick in the lower left to move, tap the corner button for the action</dd>
+        <dt>E / Space</dt><dd>Action: what the button in the corner shows (buy, hatch, chest, Creature Book; drop an egg to escape)</dd>
+        <dt>1 2 3</dt><dd>Use an item</dd>
+        <dt>P</dt><dd>Double-coins offer</dd>
+        <dt>M</dt><dd>Mute</dd>
+        <dt>?</dt><dd>This help</dd>
+        <dt>Esc</dt><dd>Close</dd>
+      </dl>
+    </div>
+    <div id="flash"></div>
+    <div id="collection">
+      <div class="book">
+        <button class="close" tabindex="-1">✕</button>
+        <div class="head"><h2>📖 Creature Book</h2><div class="summary"></div></div>
+        <nav class="tabs"></nav>
+        <div class="main">
+          <div class="page"><div class="grid"></div></div>
+          <aside class="detail"></aside>
+        </div>
+        <div class="slots-head">🏡 Stable <span class="count"></span> <span class="tip">Click or drag a creature onto a slot to add. Drag slots to rearrange. Click a slot to take it out.</span></div>
+        <div class="slots"></div>
+      </div>
+    </div>
+    <div id="reveal">
+      <canvas></canvas>
+      <div class="banner"></div>
+      <div class="stage"><div class="burst"></div></div>
+      <div class="info">
+        <div class="name"></div>
+        <div class="rarity"></div>
+        <div class="blurb"></div>
+        <div class="detail"></div>
+        <div class="stable"></div>
+        <button class="upgrade-offer" tabindex="-1" hidden>🎡 Spin for an upgrade! 🧠 (E)</button>
+        <div class="hint"></div>
+      </div>
+      <div class="flash"></div>
+    </div>
+    <div id="wheel">
+      <div class="card">
+        <div class="title"></div>
+        <canvas></canvas>
+        <button class="spin" tabindex="-1">🎡 SPIN!</button>
+      </div>
+    </div>
+    <div id="rebirth-fx">
+      <div class="rays"></div>
+      <div class="confetti"></div>
+      <div class="title">REBIRTH!</div>
+      <div class="sub"></div>
+    </div>
+    <div id="puzzle">
+      <div class="card">
+        <button class="close" tabindex="-1" title="Not now (Esc)">✕</button>
+        <div class="prize"><span class="icon"></span><span class="what"></span><span class="amount"></span></div>
+        <div class="title">🧠 Brain Bonus!</div>
+        <div class="question"></div>
+        <div class="hint"></div>
+        <div class="feedback"></div>
+        <div class="keypad"></div>
+        <div class="level"></div>
+        <div class="stamp"><span>⭐ CORRECT! ⭐</span></div>
+      </div>
+    </div>
+    <div id="reward-fx">
+      <div class="rays"></div>
+      <div class="coins"></div>
+      <div class="title"></div>
+      <div class="prize"></div>
+    </div>
+    <div id="toast"></div>
+    <div id="prompts">
+      <button id="bank-offer" tabindex="-1"><span class="text"></span><span class="timer"><i></i></span></button>
+      <button id="chest-prompt" tabindex="-1"></button>
+    </div>
+    <div id="item-card">
+      <div class="icon"></div>
+      <div class="text"><div class="name"></div><div class="blurb"></div></div>
+      <button class="buy" tabindex="-1"></button><span class="keyhint">E</span>
+    </div>
+    <div id="hotbar"></div>
+    <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="label"></span><span class="count"></span><span class="keyhint">E</span></button>
+  </body>
+</html>
