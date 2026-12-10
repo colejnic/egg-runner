@@ -13,8 +13,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Egg Runner" />
-    <script type="module" crossorigin src="./assets/index-rbXNvpKh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B6ebsy-L.css">
+    <script type="module" crossorigin src="./assets/index-BoCUeSP6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-64Up8V40.css">
   </head>
   <body>
     <div id="app"></div>
@@ -64,6 +64,10 @@
         <div class="choices" id="touch"></div>
       </div>
       <div class="row">
+        <div class="label">⌨️ Key hints</div>
+        <div class="choices" id="key-hints"></div>
+      </div>
+      <div class="row">
         <button class="open-tuning" tabindex="-1">🎛️ Game settings <span class="changed"></span> ›</button>
       </div>
       <div class="danger">
@@ -98,8 +102,14 @@
       <p class="tip">🧠 Brain Bonus puzzles (the chest, ⚡ and 🎡) give extra rewards.</p>
       <h3>Controls</h3>
       <p class="tip">✋ The big button in the lower right does what you can do right now: buy, hatch, open, or drop an egg to escape.</p>
-      <p class="tip">🕹️ On a touch screen, drag the stick in the lower left to move: a small push walks, a big push runs.</p>
-      <dl class="keys">
+      <p class="tip only-keys">🕹️ On a touch screen, drag the stick in the lower left to move: a small push walks, a big push runs.</p>
+      <ul class="touch-controls only-touch">
+        <li>🕹️ Drag the stick to move</li>
+        <li>🎒 Tap a hotbar slot to use an item</li>
+        <li>🧠 Tap the bubble for double coins</li>
+        <li>⚙️ Settings · ❓ This help</li>
+      </ul>
+      <dl class="keys only-keys">
         <div><dt>WASD / ↑↓←→</dt><dd>Move</dd></div>
         <div><dt>Shift (hold)</dt><dd>Walk</dd></div>
         <div><dt>E / Space</dt><dd>Action button</dd></div>
@@ -135,7 +145,7 @@
         <div class="blurb"></div>
         <div class="detail"></div>
         <div class="stable"></div>
-        <button class="upgrade-offer" tabindex="-1" hidden>🎡 Spin for an upgrade! 🧠 (E)</button>
+        <button class="upgrade-offer" tabindex="-1" hidden>🎡 Spin for an upgrade! <span class="kbd-tail">🧠<span class="kbd">E</span></span></button>
         <div class="hint"></div>
       </div>
       <div class="flash"></div>
@@ -179,9 +189,9 @@
     <div id="interaction-card">
       <div class="icon"></div>
       <div class="text"><div class="name"></div><div class="blurb"></div></div>
-      <button class="act" tabindex="-1"></button><span class="keyhint">E</span>
+      <button class="act" tabindex="-1"></button>
     </div>
     <div id="hotbar"></div>
-    <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="label"></span><span class="count"></span><span class="keyhint">E</span></button>
+    <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="label"></span><span class="count"></span><span class="kbd">E</span></button>
   </body>
 </html>
