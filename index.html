@@ -12,9 +12,9 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
-    <script type="module" crossorigin src="./assets/index-BNQAuy-6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-kA_JtOvB.css">
+    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
+    <script type="module" crossorigin src="./assets/index-wBsogQMw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BfRmoWwO.css">
   </head>
   <body>
     <div id="app"></div>
@@ -99,6 +99,7 @@
       </ol>
       <p class="tip">🪵 Go around crates and logs. Patches on the path slow you, swap left and right, or make you slip.</p>
       <p class="tip">🛒 The Item Shop in the stable sells shovels and shields.</p>
+      <p class="tip">🎒 Buy a satchel there to pick up 🎟️ Shop Vouchers in the corridor (Mossy zone and farther). Bring them home to 📦 Storage in the Collection Hall, then trade them at the Item Shop's Voucher Exchange for a free Diamond item.</p>
       <p class="tip">🧠 Brain Bonus puzzles (the chest, ⚡ and 🎡) give extra rewards.</p>
       <h3>Controls</h3>
       <p class="tip">✋ The big button in the lower right does what you can do right now: buy, hatch, open, or drop an egg to escape.</p>
@@ -106,7 +107,6 @@
       <ul class="touch-controls only-touch">
         <li>🕹️ Drag the stick to move</li>
         <li>🎒 Tap a hotbar slot to use an item</li>
-        <li>🧠 Tap the bubble for double coins</li>
         <li>⚙️ Settings · ❓ This help</li>
       </ul>
       <dl class="keys only-keys">
@@ -114,7 +114,6 @@
         <div><dt>Shift (hold)</dt><dd>Walk</dd></div>
         <div><dt>E / Space</dt><dd>Action button</dd></div>
         <div><dt>1 2 3</dt><dd>Use an item</dd></div>
-        <div><dt>P</dt><dd>Double coins</dd></div>
         <div><dt>M</dt><dd>Mute</dd></div>
         <div><dt>?</dt><dd>This help</dd></div>
         <div><dt>Esc</dt><dd>Close</dd></div>
@@ -133,6 +132,14 @@
         </div>
         <div class="slots-head">🏡 Stable <span class="count"></span> <span class="tip">Click or drag a creature onto a slot to add. Drag slots to rearrange. Click a slot to take it out.</span></div>
         <div class="slots"></div>
+      </div>
+    </div>
+    <div id="storage">
+      <div class="box">
+        <button class="close" tabindex="-1">✕</button>
+        <h2>📦 Storage</h2>
+        <p class="satchel-line"></p>
+        <div class="tiles"></div>
       </div>
     </div>
     <div id="reveal">
@@ -183,15 +190,13 @@
       <div class="prize"></div>
     </div>
     <div id="toast"></div>
-    <div id="prompts">
-      <button id="bank-offer" tabindex="-1"><span class="text"></span><span class="timer"><i></i></span></button>
-    </div>
     <div id="interaction-card">
       <div class="icon"></div>
       <div class="text"><div class="name"></div><div class="blurb"></div></div>
       <button class="act" tabindex="-1"></button>
     </div>
+    <div id="satchel"></div>
     <div id="hotbar"></div>
-    <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="label"></span><span class="count"></span><span class="kbd">E</span></button>
+    <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="label"></span><span class="count"></span><span class="kbd">E</span></button>
   </body>
 </html>
