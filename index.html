@@ -12,11 +12,11 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
-    <script type="module" crossorigin src="./assets/index-hvaFACTN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ClZfT1WB.css">
+    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
+    <script type="module" crossorigin src="./assets/index-W50KbhGJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DUZA-Lc_.css">
   </head>
-  <body>
+  <body class="loading">
     <div id="app"></div>
     <div id="stick-zone"><div class="base"><div class="knob"></div></div></div>
     <div id="hud">
@@ -66,6 +66,10 @@
       <div class="row">
         <div class="label">⌨️ Key hints</div>
         <div class="choices" id="key-hints"></div>
+      </div>
+      <div class="row">
+        <div class="label">⏳ Preload 3D <span class="note">(next start)</span></div>
+        <div class="choices" id="warm-start"></div>
       </div>
       <div class="row">
         <button class="open-tuning" tabindex="-1">🎛️ Game settings <span class="changed"></span> ›</button>
@@ -198,5 +202,13 @@
     <div id="satchel"></div>
     <div id="hotbar"></div>
     <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="label"></span><span class="count"></span><span class="kbd">E</span></button>
+    <!-- Loading screen (src/main.ts finishLoading, .claude/rules/warmup.md): on top until every model has been
+         drawn once, so the first walk round the hub doesn't stutter. Last in the body so it covers everything. -->
+    <div id="loading" role="status">
+      <div class="glow"></div>
+      <div class="egg"></div>
+      <div class="name">Egg Runner</div>
+      <div class="what">Getting the eggs ready…</div>
+    </div>
   </body>
 </html>
