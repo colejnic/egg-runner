@@ -14,9 +14,9 @@
     <!-- black-translucent: the game runs under the status bar (sky to the top edge); text and panels keep below it
          via --safe-top (.claude/rules/deploy-pwa.md, iOS status bar). -->
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
-    <script type="module" crossorigin src="./assets/index-CVc1aNfh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BMYELn94.css">
+    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
+    <script type="module" crossorigin src="./assets/index-DiHhoLKB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBc16A7R.css">
   </head>
   <body class="loading">
     <div id="app"></div>
@@ -181,7 +181,7 @@
     </div>
     <div id="puzzle">
       <div class="card">
-        <button class="close" tabindex="-1" title="Not now (Esc)">✕</button>
+        <button class="close" tabindex="-1" title="Not now (Esc)" data-layout="overhang-ok">✕</button>
         <div class="prize"><span class="icon"></span><span class="what"></span><span class="amount"></span></div>
         <div class="title">🧠 Brain Bonus!</div>
         <div class="question"></div>
@@ -217,6 +217,6 @@
       <!-- "Game loading…" while the code loads and the world is set up; then the phase, X / Y and a bar (loadingScreen.ts). -->
       <div class="status">Game loading…</div>
       <div class="progress"><div class="bar"><div class="fill"></div></div><div class="count"></div></div>
-    </div>
+    </div>
   </body>
 </html>
