@@ -15,8 +15,8 @@
          via --safe-top (.claude/rules/deploy-pwa.md, iOS status bar). -->
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Egg Runner" />
-    <script type="module" crossorigin src="./assets/index-Bmlp3Dca.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-ChTg60xC.css">
+    <script type="module" crossorigin src="./assets/index-CwhVVSjI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtjWCN3H.css">
   </head>
   <body class="loading">
     <div id="app"></div>
@@ -67,6 +67,10 @@
         <div class="choices" id="touch"></div>
       </div>
       <div class="row">
+        <div class="label">👆 Joystick area</div>
+        <div class="choices" id="stick-area"></div>
+      </div>
+      <div class="row">
         <div class="label">⌨️ Key hints</div>
         <div class="choices" id="key-hints"></div>
       </div>
@@ -110,7 +114,7 @@
       <p class="tip">🧠 Brain Bonus puzzles (the chest, ⚡ and 🎡) give extra rewards.</p>
       <h3>Controls</h3>
       <p class="tip">✋ The big button in the lower right does what you can do right now: buy, hatch, open, or drop an egg to escape.</p>
-      <p class="tip only-keys">🕹️ On a touch screen, drag the stick in the lower left to move: a small push walks, a big push runs.</p>
+      <p class="tip only-keys">🕹️ On a touch screen, drag anywhere on the lower screen to move (⚙️ Joystick area picks the left side only or anywhere): a small push walks, a big push runs.</p>
       <ul class="touch-controls only-touch">
         <li>🕹️ Drag the stick to move</li>
         <li>🎒 Tap a hotbar slot to use an item</li>
@@ -126,7 +130,7 @@
         <div><dt>Esc</dt><dd>Close</dd></div>
       </dl>
       <div class="debug-switch"><button class="debug-toggle" tabindex="-1"></button><span>For grown-ups testing on a device: reloads the game.</span></div>
-      <div class="version">Egg Runner v0.0.252</div>
+      <div class="version">Egg Runner v0.0.254</div>
     </div>
     <div id="coming-soon" class="corner-menu">
       <div class="head">
@@ -224,8 +228,8 @@
       <div class="egg"></div>
       <div class="name">Egg Runner</div>
       <div class="what">Getting the eggs ready…</div>
-      <!-- 0.0.252 is written in by vite.config.ts (src/game/version.ts). -->
-      <div class="version">v0.0.252</div>
+      <!-- 0.0.254 is written in by vite.config.ts (src/game/version.ts). -->
+      <div class="version">v0.0.254</div>
       <!-- "Game loading…" while the code loads and the world is set up; then the phase, X / Y and a bar (loadingScreen.ts). -->
       <div class="status">Game loading…</div>
       <div class="progress"><div class="bar"><div class="fill"></div></div><div class="count"></div></div>
