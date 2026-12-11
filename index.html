@@ -4,6 +4,67 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Egg Runner</title>
+    <!-- Before the first paint, so a classic inline script (not a module). (.claude/rules/warmup.md)
+         1. The iOS home-screen app: the loading screen is sized from the screen (--load-h), not 100vh. On a cold
+            launch the viewport starts a status bar short (797 of 844) and grows during the setup, and the centred
+            egg dropped with it (2026-12-11).
+         2. Debug mode only: the boot trace, one row per frame where a size or the status changed, until loading
+            ends, kept in localStorage for debug panel → Visual → Boot trace (src/ui/bootTrace.ts). -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (navigator.standalone === true) {
+          var fit = function () {
+            var tall = Math.max(screen.width, screen.height), wide = Math.min(screen.width, screen.height);
+            root.style.setProperty('--load-h', (innerHeight > innerWidth ? tall : wide) + 'px');
+          };
+          fit();
+          addEventListener('resize', fit);
+          addEventListener('orientationchange', fit);
+        }
+        var debug = false;
+        try { debug = localStorage.getItem('egg-runner-debug') === '1'; } catch (e) {}
+        if (!debug) return;
+        var t0 = performance.now(), last = t0, frame = 0, rows = [], prev = '', probes = null;
+        var units = ['100vh', '100lvh', '100svh', '100dvh'];
+        var probe = function (h) {
+          var d = document.createElement('div');
+          d.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:' + h;
+          root.appendChild(d);
+          return d;
+        };
+        var step = function () {
+          var now = performance.now(), gap = Math.round(now - last);
+          last = now;
+          frame++;
+          var body = document.body, load = document.getElementById('loading');
+          if (!probes && body) probes = units.map(probe);
+          var vv = window.visualViewport, r = load ? load.getBoundingClientRect() : null;
+          var egg = load ? load.querySelector('.egg') : null, st = load ? load.querySelector('.status') : null;
+          var row = {
+            ih: innerHeight, vvh: vv ? Math.round(vv.height) : -1, vvt: vv ? Math.round(vv.offsetTop) : 0, page: root.clientHeight,
+            vh: probes ? probes.map(function (p) { return p.offsetHeight; }) : [],
+            top: r ? Math.round(r.top) : -1, h: r ? Math.round(r.height) : -1,
+            egg: egg && r ? Math.round(r.top) + egg.offsetTop : -1, status: st ? st.textContent : '',
+          };
+          var key = JSON.stringify(row);
+          if (key !== prev || gap > 50) {
+            row.f = frame; row.t = Math.round(now - t0); row.gap = gap;
+            rows.push(row);
+            prev = key;
+          }
+          var done = (body && !body.classList.contains('loading')) || frame >= 1800;
+          if (!done) return void requestAnimationFrame(step);
+          if (probes) probes.forEach(function (p) { p.remove(); });
+          try {
+            localStorage.setItem('egg-runner-boot-trace', JSON.stringify({
+              at: Date.now(), standalone: navigator.standalone === true, loadH: root.style.getPropertyValue('--load-h'), units: units, rows: rows,
+            }));
+          } catch (e) {}
+        };
+        requestAnimationFrame(step);
+      })();
+    </script>
     <!-- Installable web app (src/pwa.ts, public/manifest.webmanifest, public/sw.js). -->
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -15,8 +76,8 @@
          via --safe-top (.claude/rules/deploy-pwa.md, iOS status bar). -->
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Egg Runner" />
-    <script type="module" crossorigin src="./assets/index-8VdVGG8j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BtjWCN3H.css">
+    <script type="module" crossorigin src="./assets/index-DlAhseTf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9yDps7O.css">
   </head>
   <body class="loading">
     <div id="app"></div>
@@ -130,7 +191,7 @@
         <div><dt>Esc</dt><dd>Close</dd></div>
       </dl>
       <div class="debug-switch"><button class="debug-toggle" tabindex="-1"></button><span>For grown-ups testing on a device: reloads the game.</span></div>
-      <div class="version">Egg Runner v0.0.256</div>
+      <div class="version">Egg Runner v0.0.258</div>
     </div>
     <div id="coming-soon" class="corner-menu">
       <div class="head">
@@ -228,8 +289,8 @@
       <div class="egg"></div>
       <div class="name">Egg Runner</div>
       <div class="what">Getting the eggs ready…</div>
-      <!-- 0.0.256 is written in by vite.config.ts (src/game/version.ts). -->
-      <div class="version">v0.0.256</div>
+      <!-- 0.0.258 is written in by vite.config.ts (src/game/version.ts). -->
+      <div class="version">v0.0.258</div>
       <!-- "Game loading…" while the code loads and the world is set up; then the phase, X / Y and a bar (loadingScreen.ts). -->
       <div class="status">Game loading…</div>
       <div class="progress"><div class="bar"><div class="fill"></div></div><div class="count"></div></div>
