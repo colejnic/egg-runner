@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Egg Runner</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (navigator.standalone === true) {
+          var fit = function () {
+            var tall = Math.max(screen.width, screen.height), wide = Math.min(screen.width, screen.height);
+            root.style.setProperty('--load-h', (innerHeight > innerWidth ? tall : wide) + 'px');
+          };
+          fit();
+          addEventListener('resize', fit);
+          addEventListener('orientationchange', fit);
+        }
+        var debug = false;
+        try { debug = localStorage.getItem('egg-runner-debug') === '1'; } catch (e) {}
+        if (!debug) return;
+        var t0 = performance.now(), last = t0, frame = 0, rows = [], prev = '', probes = null;
+        var units = ['100vh', '100lvh', '100svh', '100dvh'];
+        var probe = function (h) {
+          var d = document.createElement('div');
+          d.style.cssText = 'position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:' + h;
+          root.appendChild(d);
+          return d;
+        };
+        var step = function () {
+          var now = performance.now(), gap = Math.round(now - last);
+          last = now;
+          frame++;
+          var body = document.body, load = document.getElementById('loading');
+          if (!probes && body) probes = units.map(probe);
+          var vv = window.visualViewport, r = load ? load.getBoundingClientRect() : null;
+          var egg = load ? load.querySelector('.egg') : null, st = load ? load.querySelector('.status') : null;
+          var row = {
+            ih: innerHeight, vvh: vv ? Math.round(vv.height) : -1, vvt: vv ? Math.round(vv.offsetTop) : 0, page: root.clientHeight,
+            vh: probes ? probes.map(function (p) { return p.offsetHeight; }) : [],
+            top: r ? Math.round(r.top) : -1, h: r ? Math.round(r.height) : -1,
+            egg: egg && r ? Math.round(r.top) + egg.offsetTop : -1, status: st ? st.textContent : '',
+          };
+          var key = JSON.stringify(row);
+          if (key !== prev || gap > 50) {
+            row.f = frame; row.t = Math.round(now - t0); row.gap = gap;
+            rows.push(row);
+            prev = key;
+          }
+          var done = (body && !body.classList.contains('loading')) || frame >= 1800;
+          if (!done) return void requestAnimationFrame(step);
+          if (probes) probes.forEach(function (p) { p.remove(); });
+          try {
+            localStorage.setItem('egg-runner-boot-trace', JSON.stringify({
+              at: Date.now(), standalone: navigator.standalone === true, loadH: root.style.getPropertyValue('--load-h'), units: units, rows: rows,
+            }));
+          } catch (e) {}
+        };
+        requestAnimationFrame(step);
+      })();
+    </script>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1b1f2a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Egg Runner" />
+    <script type="module" crossorigin src="./assets/index-C4g4TYJ6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BPBlMVl3.css">
+  </head>
+  <body class="loading">
+    <div id="app"></div>
+    <div id="stick-zone"><div class="base"><div class="knob"></div></div></div>
+    <div id="hud">
+      <div id="distance">0 m</div>
+      <div id="status">Safe Zone</div>
+      <div id="debuff"></div>
+      <div id="carried"></div>
+    </div>
+    <div id="stats">
+      <div id="coins"></div>
+      <div id="income"></div>
+      <div id="speed"></div>
+      <div id="move-speed"></div>
+      <div id="rebirths"></div>
+      <div id="eggs"></div>
+      <div id="brains"></div>
+      <div id="tokens"></div>
+    </div>
+    <div id="corner-buttons">
+      <button id="open-settings" tabindex="-1" title="Settings" aria-label="Settings">:gear:</button>
+      <button id="open-help" tabindex="-1" title="How to play (?)" aria-label="How to play">:help:</button>
+      <button id="open-coming-soon" tabindex="-1" title="Coming soon!" aria-label="Coming soon">:rocket:</button>
+    </div>
+    <div id="settings" class="corner-menu">
+      <div class="head">
+        <h2>:gear: Settings</h2>
+        <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+      </div>
+      <div class="row">
+        <div class="label">Volume</div>
+        <div id="sound">
+          <button id="mute" tabindex="-1" title="Mute (M)">:sound-on:</button>
+          <input id="volume" type="range" min="0" max="100" tabindex="-1" aria-label="Volume" />
+          <span class="pct"></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="label">Shadows</div>
+        <div class="choices" id="shadows"></div>
+      </div>
+      <div class="row">
+        <div class="label">View distance</div>
+        <div class="choices" id="view"></div>
+      </div>
+      <div class="row">
+        <div class="label">Resolution</div>
+        <div class="choices" id="resolution"></div>
+      </div>
+      <div class="row">
+        <div class="label">Edge smoothing</div>
+        <div class="choices" id="edge-smoothing"></div>
+      </div>
+      <div class="row">
+        <div class="label">Touch joystick</div>
+        <div class="choices" id="touch"></div>
+      </div>
+      <div class="row">
+        <div class="label">Joystick area</div>
+        <div class="choices" id="stick-area"></div>
+      </div>
+      <div class="row">
+        <div class="label">Key hints</div>
+        <div class="choices" id="key-hints"></div>
+      </div>
+      <div class="row">
+        <div class="label">Preload 3D <span class="note">(next start)</span></div>
+        <div class="choices" id="warm-start"></div>
+      </div>
+      <div class="row">
+        <button class="open-tuning" tabindex="-1">Game settings <span class="changed"></span> ›</button>
+      </div>
+      <div class="danger">
+        <button class="reset" tabindex="-1"></button>
+        <div class="note">Erases all progress: creatures, coins, upgrades, everything.</div>
+      </div>
+      <div id="game-settings">
+        <div class="head">
+          <button class="back" tabindex="-1" title="Back">‹</button>
+          <h2>🎛️ Game settings</h2>
+          <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+        </div>
+        <div class="note">For testing how the game feels. Saved on this computer only.</div>
+        <div class="knobs"></div>
+        <button class="reset-tuning" tabindex="-1">↺ Reset all to normal</button>
+      </div>
+    </div>
+    <div id="help" class="corner-menu">
+      <div class="head">
+        <h2>:help: How to play</h2>
+        <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+      </div>
+      <ol class="steps">
+        <li>:egg: Run down the path and grab an egg. Farther eggs are rarer!</li>
+        <li>:runner: Its guardian chases you. Get home past the gate to bank it for coins.</li>
+        <li>:chick: Eggs warm up in the incubators. When one is ready, tap the egg to crack it open: the faster you tap, the faster it hatches into a creature that earns coins. The Creature Book in the Collection Hall shows them all and picks who lives in the stable.</li>
+        <li>:shoe: Get faster with shoes and the treadmill in the training room. Eagle Eye in the Item Shop shows more of the way home.</li>
+        <li>:rainbow: Rebirth at the rainbow portal to earn coins faster. Creatures stay!</li>
+      </ol>
+      <p class="tip">Go around crates and logs. Patches on the path slow you, swap left and right, or make you slip.</p>
+      <p class="tip">:cart: The Item Shop behind the stable sells shovels and shields, and upgrades: the satchel and Eagle Eye.</p>
+      <p class="tip">:satchel: A satchel lets you pick up :voucher: Shop Vouchers in the corridor (Mossy zone and farther). Bring them home to :box: Storage in the Collection Hall, then trade them at the Item Shop's Voucher Exchange for a free Diamond item.</p>
+      <p class="tip">:brain: Brain Bonus puzzles (the chests, :bolt: and :wheel:) give extra rewards.</p>
+      <p class="tip">:cards: Rocco the raccoon deals blackjack in the hub: bet some of your coins and get closer to 21 than him without going over.</p>
+      <h3>Controls</h3>
+      <p class="tip">:hand: The big button in the lower right does what you can do right now: buy, hatch, open, or drop an egg to escape.</p>
+      <p class="tip only-keys">On a touch screen, drag anywhere on the lower screen to move (:gear: Joystick area picks the left side only or anywhere): a small push walks, a big push runs.</p>
+      <ul class="touch-controls only-touch">
+        <li>Drag the stick to move</li>
+        <li>:shovel: Tap a hotbar slot to use an item</li>
+        <li>:gear: Settings · :help: This help</li>
+      </ul>
+      <dl class="keys only-keys">
+        <div><dt>WASD / ↑↓←→</dt><dd>Move</dd></div>
+        <div><dt>Shift (hold)</dt><dd>Walk</dd></div>
+        <div><dt>E / Space</dt><dd>Action button</dd></div>
+        <div><dt>1 2 3</dt><dd>Use an item</dd></div>
+        <div><dt>H / S</dt><dd>Hit / Stand (blackjack)</dd></div>
+        <div><dt>M</dt><dd>Mute</dd></div>
+        <div><dt>?</dt><dd>This help</dd></div>
+        <div><dt>Esc</dt><dd>Close</dd></div>
+      </dl>
+      <div class="version">Egg Runner v0.3.42</div>
+    </div>
+    <div id="coming-soon" class="corner-menu">
+      <div class="head">
+        <h2>:rocket: Coming Soon!</h2>
+        <button class="close" tabindex="-1" title="Close (Esc)">✕</button>
+      </div>
+      <div class="ideas-body"></div>
+      <div class="debug-switch"><button class="debug-toggle" tabindex="-1"></button><span>For grown-ups testing on a device: reloads the game.</span></div>
+    </div>
+    <div id="flash"></div>
+    <div id="collection">
+      <div class="book">
+        <button class="close" tabindex="-1">✕</button>
+        <div class="head"><h2>:book: Creature Book</h2><div class="summary"></div></div>
+        <nav class="tabs"></nav>
+        <div class="main">
+          <div class="page"><div class="grid"></div></div>
+          <aside class="detail"></aside>
+        </div>
+        <div class="slots-head">:barn: Stable <span class="count"></span> <span class="tip">Click or drag a creature onto a slot to add. Drag slots to rearrange. Click a slot to take it out.</span></div>
+        <div class="slots"></div>
+      </div>
+    </div>
+    <div id="storage">
+      <div class="box">
+        <button class="close" tabindex="-1">✕</button>
+        <h2>:box: Storage</h2>
+        <p class="satchel-line"></p>
+        <div class="tiles"></div>
+      </div>
+    </div>
+    <div id="blackjack">
+      <div class="vs">
+        <div class="side left"><img class="fighter" alt=""><div class="name"></div></div>
+        <div class="side right"><img class="fighter" alt=""><div class="name"></div></div>
+        <div class="vs-mark">VS</div>
+        <div class="skip"></div>
+      </div>
+      <div class="table">
+        <div class="scene">
+          <div class="dealer-art"><canvas></canvas></div>
+          <div class="felt">
+            <div class="hand dealer"><div class="label"><span class="who"></span> <b class="total"></b></div><div class="cards"></div></div>
+            <div class="banner"></div>
+            <div class="hand player"><div class="cards"></div><div class="label"><span class="who"></span> <b class="total"></b></div></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="row bet">
+            <div class="stake"><button class="btn minus" tabindex="-1">−</button><span class="pct"></span><button class="btn plus" tabindex="-1">+</button></div>
+            <div class="presets"></div>
+            <div class="amount"></div>
+            <button class="btn go deal" tabindex="-1"></button>
+          </div>
+          <div class="row play">
+            <button class="btn go hit" tabindex="-1"></button>
+            <button class="btn go stand" tabindex="-1"></button>
+          </div>
+          <div class="row result">
+            <div class="payout"></div>
+            <button class="btn go again" tabindex="-1"></button>
+            <button class="btn leave" tabindex="-1">Leave</button>
+          </div>
+        </div>
+      </div>
+      <button class="close" tabindex="-1">✕</button>
+    </div>
+    <div id="reveal">
+      <canvas></canvas>
+      <div class="banner"></div>
+      <div class="stage"><div class="burst"></div></div>
+      <div class="info">
+        <div class="name"></div>
+        <div class="rarity"></div>
+        <div class="blurb"></div>
+        <div class="detail"></div>
+        <div class="stable"></div>
+        <div class="actions">
+          <button class="upgrade-offer slide-bg" tabindex="-1" hidden><span class="slide" aria-hidden="true"></span>:wheel: Spin for an upgrade! <span class="kbd-tail">:brain:<span class="kbd">E</span></span></button>
+          <button class="continue" tabindex="-1" hidden></button>
+        </div>
+        <div class="hint"></div>
+        <div class="pips"></div>
+      </div>
+      <div class="flash"></div>
+    </div>
+    <div id="wheel">
+      <div class="card">
+        <div class="title"></div>
+        <canvas></canvas>
+        <button class="spin" tabindex="-1">:wheel: SPIN!</button>
+      </div>
+    </div>
+    <div id="rebirth-fx">
+      <div class="title"><span>REBIRTH!</span></div>
+      <div class="sub"></div>
+    </div>
+    <div id="puzzle">
+      <div class="card">
+        <button class="close" tabindex="-1" title="Not now (Esc)" data-layout="overhang-ok">✕</button>
+        <div class="prize"><span class="icon"></span><span class="what"></span><span class="amount"></span></div>
+        <div class="title">:brain: Brain Bonus!</div>
+        <div class="question"></div>
+        <div class="words"></div>
+        <div class="hint"></div>
+        <div class="feedback"></div>
+        <div class="keypad"></div>
+        <div class="level"></div>
+        <div class="stamp"><span>:star: CORRECT! :star:</span></div>
+      </div>
+    </div>
+    <div id="reward-fx">
+      <div class="title"><span></span></div>
+      <div class="prize"></div>
+    </div>
+    <div id="toast"></div>
+    <div id="interaction-card">
+      <div class="icon"></div>
+      <div class="text"><div class="name"></div><div class="blurb"></div></div>
+      <button class="act" tabindex="-1"></button>
+    </div>
+    <div id="satchel"></div>
+    <div id="hotbar"></div>
+    <button id="action-btn" class="idle" tabindex="-1"><span class="icon"></span><span class="main"></span><span class="sub"></span><span class="kbd">E</span></button>
+    <div id="travel" class="load-screen" role="status">
+      <div class="glow"></div>
+      <div class="egg"></div>
+      <div class="what">Walking home…</div>
+      <div class="status"></div>
+      <div class="progress"><div class="bar"><div class="fill"></div></div><div class="count"></div></div>
+    </div>
+    <div id="loading" class="load-screen" role="status">
+      <div class="glow"></div>
+      <div class="egg"></div>
+      <div class="name">Egg Runner</div>
+      <div class="what">Getting the eggs ready…</div>
+      <div class="version">v0.3.42</div>
+      <div class="status">Game loading…</div>
+      <div class="progress"><div class="bar"><div class="fill"></div></div><div class="count"></div></div>
+    </div>
+  </body>
+</html>
